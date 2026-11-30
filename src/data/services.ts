@@ -38,28 +38,4 @@ export const services: Service[] = [
       "Following up on open requests",
     ],
   },
-  {
-    slug: "crm-management",
-    name: "CRM Management",
-    summary: "Keeping customer records organised and up to date.",
-    intro:
-      "CRM management means maintaining the customer records your business relies on, so information stays accurate and easy to find.",
-    covers: [
-      "Maintaining customer records",
-      "Updating contact and interaction details",
-      "Keeping information consistent across your team",
-    ],
-  },
-  {
-    slug: "appointment-scheduling",
-    name: "Appointment Scheduling",
-    summary: "Arranging and managing customer appointments.",
-    intro:
-      "Appointment scheduling covers arranging, confirming and changing appointments with your customers on your behalf.",
-    covers: [
-      "Scheduling appointments with customers",
-      "Confirming and rescheduling appointments",
-      "Keeping appointment details organised",
-    ],
-  },
 ];

@@ -9,15 +9,15 @@ export const site = {
   url: "https://roninglobalsolutions.com",
 
   // TODO: official company email (PLACEHOLDER)
-  email: "contact@example.com",
+  email: "workexperts@roninglobalsolutions.com",
 
   // TODO: official WhatsApp number, digits only, with country code,
   // no "+" or spaces (PLACEHOLDER). Example format: 911234567890
-  whatsappNumber: "910000000000",
-  whatsappDisplay: "+91 00000 00000",
+  whatsappNumber: "917600083056",
+  whatsappDisplay: "+91 76000 83056",
 
   // Set to false once the real email, number and approved copy are in.
-  usesPlaceholders: true,
+  usesPlaceholders: false,
 };
 
 if (site.usesPlaceholders && !import.meta.env.DEV) {

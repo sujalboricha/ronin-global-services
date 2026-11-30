@@ -16,10 +16,6 @@ export const site = {
   whatsappNumber: "910000000000",
   whatsappDisplay: "+91 00000 00000",
 
-  // TODO: Google Apps Script web-app URL that saves form submissions to a
-  // Google Sheet (PLACEHOLDER). Setup steps: docs/google-sheets-setup.md
-  formEndpoint: "",
-
   // Set to false once the real email, number and approved copy are in.
   usesPlaceholders: true,
 };

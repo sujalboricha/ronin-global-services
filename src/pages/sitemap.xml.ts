@@ -7,7 +7,6 @@ export const GET: APIRoute = ({ site: astroSite }) => {
   const base = (astroSite ?? new URL(site.url)).origin;
   const paths = [
     "/",
-    "/quote",
     ...services.map((s) => `/services/${s.slug}`),
   ];
 

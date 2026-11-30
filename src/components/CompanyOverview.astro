@@ -1,0 +1,201 @@
+
+<section class="company-overview" id="company-overview">
+  <div class="container overview-layout">
+
+    <!-- TODO(content): all copy in this section is draft and must be approved by the company. -->
+    <!-- Left: Section Heading -->
+    <div class="overview-heading">
+      <span class="section-label">01 / COMPANY OVERVIEW</span>
+
+      <h2>
+        Disciplined Corporate
+        Infrastructure
+      </h2>
+    </div>
+
+    <!-- Right: Introduction and Principles -->
+    <div class="overview-content">
+
+      <div class="introduction-card">
+
+        <p class="introduction-primary">
+          RONIN GLOBAL SOLUTIONS
+          provides structured operational and client-facing support
+          functions designed for organizations that value clarity,
+          consistency, and accountability.
+        </p>
+
+        <p class="introduction-secondary">
+          Our approach
+          centers on well-defined communication workflows, organized
+          record administration, and reliable day-to-day execution
+          across core customer touchpoints.
+        </p>
+      </div>
+
+      <!-- Three Company Principles -->
+      <div class="principles-grid">
+
+        <article class="principle-card">
+          <span class="principle-number">01</span>
+          <h3>Minimal Corporate</h3>
+          <p>
+            Uncluttered operational precision and disciplined execution.
+          </p>
+        </article>
+
+        <article class="principle-card">
+          <span class="principle-number">02</span>
+          <h3>Enduring Trust</h3>
+          <p>
+            Timeless geometric restraint and dependable governance.
+          </p>
+        </article>
+
+        <article class="principle-card">
+          <span class="principle-number">03</span>
+          <h3>Global Clarity</h3>
+          <p>
+            Transparent communication standards across channels.
+          </p>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .company-overview {
+    padding-block: 100px;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .overview-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  /* Section Heading */
+
+  .overview-heading {
+    padding-top: 2px;
+  }
+
+  .overview-heading h2 {
+    max-width: 390px;
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    color: var(--color-primary);
+  }
+
+  /* Introduction Card */
+
+  .introduction-card {
+    padding: 28px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+  }
+
+  .introduction-primary {
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 500;
+    color: var(--color-primary);
+  }
+
+  .introduction-secondary {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--color-muted);
+  }
+
+  /* Principles */
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 16px;
+    border: 1px solid var(--color-border);
+  }
+
+  .principle-card {
+    min-width: 0;
+    padding: 20px 18px;
+  }
+
+  .principle-card + .principle-card {
+    border-left: 1px solid var(--color-border);
+  }
+
+  .principle-number {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-text);
+  }
+
+  .principle-card h3 {
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--color-primary);
+  }
+
+  .principle-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  /* Tablet */
+
+  @media (max-width: 900px) {
+    .overview-layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .overview-heading h2 {
+      max-width: 500px;
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 550px) {
+    .company-overview {
+      padding-block: 65px;
+    }
+
+    .overview-layout {
+      gap: 25px;
+    }
+
+    .introduction-card {
+      padding: 18px;
+    }
+
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .principle-card {
+      padding: 17px 18px;
+    }
+
+    .principle-card + .principle-card {
+      border-left: none;
+      border-top: 1px solid var(--color-border);
+    }
+  }
+</style>

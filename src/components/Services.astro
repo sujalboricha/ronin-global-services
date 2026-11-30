@@ -1,0 +1,160 @@
+---
+import { services } from "../data/services";
+---
+
+<section class="services" id="services" aria-labelledby="services-heading">
+  <div class="container services-layout">
+    <div class="services-heading">
+      <span class="section-label">02 / SERVICES</span>
+      <h2 id="services-heading">Four support services</h2>
+      <p>Choose a service to see what it covers and how to enquire.</p>
+    </div>
+
+    <ul class="service-list">
+      {
+        services.map((service) => (
+          <li class="service-row">
+            <div class="service-text">
+              <h3 class="service-name">
+                <a href={`/services/${service.slug}`}>{service.name}</a>
+              </h3>
+              <p>{service.summary}</p>
+            </div>
+            <span class="service-more" aria-hidden="true">
+              View service <span class="service-arrow">↗</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services {
+    padding-block: 100px;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .services-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  .services-heading h2 {
+    max-width: 390px;
+    font-size: clamp(26px, 3vw, 34px);
+    letter-spacing: -0.045em;
+  }
+
+  .services-heading p {
+    max-width: 340px;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .service-list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .service-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px 24px;
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color var(--transition);
+  }
+
+  .service-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform var(--transition);
+  }
+
+  .service-row:hover {
+    background: var(--color-white);
+  }
+
+  .service-row:hover::before,
+  .service-row:focus-within::before {
+    transform: scaleY(1);
+  }
+
+  .service-name {
+    font-size: clamp(20px, 2.4vw, 26px);
+    letter-spacing: -0.03em;
+  }
+
+  /* Whole row is clickable via the heading link */
+  .service-name a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .service-name a:focus-visible {
+    outline: none;
+  }
+
+  .service-name a:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  .service-text p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  .service-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .service-arrow {
+    transition: transform var(--transition);
+  }
+
+  .service-row:hover .service-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 900px) {
+    .services-layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .services {
+      padding-block: 65px;
+    }
+
+    .service-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 22px 18px;
+    }
+  }
+</style>

@@ -1,0 +1,359 @@
+
+<section class="hero" id="top">
+  <div class="hero-grid container">
+
+    <!-- Left Content -->
+    <div class="hero-content">
+
+      <div class="hero-eyebrow">
+        <span></span>
+        CORPORATE IDENTITY & OPERATIONS
+      </div>
+
+      <h1>
+        RONIN GLOBAL
+        SOLUTIONS
+      </h1>
+
+      <h2>International corporate clarity and precision.</h2>
+
+      <p>
+        Structured business support and client communications built
+        around consistency, documented workflows, and dependable execution.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-primary">
+          EXPLORE OUR SERVICES
+        </a>
+
+        <a href="#contact" class="btn btn-outline">
+          CONTACT US
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Right Architectural Diagram -->
+    <div class="hero-visual">
+
+      <div class="diagram-header">
+        <span>ARCHITECTURAL GRID // 01</span>
+        <span>RGS-SYS</span>
+      </div>
+
+      <div class="diagram">
+
+        <div class="diagram-grid"></div>
+
+        <div class="diagram-square">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+        </div>
+
+        <div class="diagonal-line"></div>
+        <div class="diagonal-extension"></div>
+
+        <div class="diagram-center">
+          <span></span>
+        </div>
+
+      </div>
+
+      <div class="diagram-footer">
+        <span>STRUCTURE</span>
+        <span>PRECISION</span>
+        <span>EXECUTION</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: 72px 90px;
+    overflow: hidden;
+    background-color: var(--color-background);
+
+    background-image:
+      linear-gradient(
+        rgba(32, 37, 34, 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(32, 37, 34, 0.035) 1px,
+        transparent 1px
+      );
+
+    background-size: 42px 42px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 80px;
+  }
+
+  /* Left Content */
+
+  .hero-content {
+    max-width: 570px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+  }
+
+  .hero-eyebrow span {
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+  }
+
+  .hero-content h1 {
+    margin-top: 20px;
+    font-size: clamp(42px, 5vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.055em;
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .hero-content h2 {
+    margin-top: 15px;
+    font-size: clamp(17px, 2vw, 21px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.4;
+    color: var(--color-accent-text);
+  }
+
+  .hero-content p {
+    max-width: 480px;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--color-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .hero-actions .btn {
+    min-height: 44px;
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    padding-inline: 20px;
+  }
+
+  /* Right Visual */
+
+  .hero-visual {
+    width: 100%;
+    max-width: 430px;
+    padding: 20px;
+    border: 1px solid var(--color-muted);
+    background: rgba(248, 248, 245, 0.7);
+  }
+
+  .diagram-header {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-muted);
+  }
+
+  .diagram {
+    position: relative;
+    height: 245px;
+    overflow: hidden;
+  }
+
+  .diagram-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent calc(33.333% - 0.5px),
+        var(--color-border) 33.333%,
+        transparent calc(33.333% + 0.5px)
+      ),
+      linear-gradient(
+        transparent calc(33.333% - 0.5px),
+        var(--color-border) 33.333%,
+        transparent calc(33.333% + 0.5px)
+      );
+
+    background-size: 33.333% 33.333%;
+  }
+
+  .diagram-square {
+    position: absolute;
+    width: 50%;
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--color-primary);
+  }
+
+  .corner {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background: var(--color-primary);
+  }
+
+  .corner-tl {
+    top: -4px;
+    left: -4px;
+  }
+
+  .corner-tr {
+    top: -4px;
+    right: -4px;
+  }
+
+  .corner-bl {
+    bottom: -4px;
+    left: -4px;
+  }
+
+  .corner-br {
+    bottom: -4px;
+    right: -4px;
+  }
+
+  .diagonal-line {
+    position: absolute;
+    width: 70%;
+    height: 2px;
+    top: 50%;
+    left: 15%;
+    transform: rotate(-45deg);
+    background: var(--color-accent);
+    transform-origin: center;
+  }
+
+  .diagonal-extension {
+    position: absolute;
+    width: 15%;
+    height: 1px;
+    top: 17%;
+    right: 7%;
+    transform: rotate(-45deg);
+    border-top: 1px dashed var(--color-accent);
+  }
+
+  .diagram-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    background: var(--color-primary);
+  }
+
+  .diagram-center span {
+    width: 7px;
+    height: 7px;
+    background: var(--color-background);
+  }
+
+  .diagram-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--color-muted);
+  }
+
+  /* Tablet */
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr 0.9fr;
+      gap: 35px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(38px, 5vw, 48px);
+    }
+
+    .hero-visual {
+      padding: 15px;
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 650px) {
+    .hero {
+      padding-block: 55px 65px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(39px, 10vw, 50px);
+    }
+
+    .hero-content h2 {
+      font-size: 18px;
+    }
+
+    .hero-content p {
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .hero-visual {
+      max-width: 100%;
+    }
+
+    .diagram {
+      height: 230px;
+    }
+  }
+</style>

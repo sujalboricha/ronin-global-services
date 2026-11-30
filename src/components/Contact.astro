@@ -1,0 +1,158 @@
+---
+import { site, mailtoLink, whatsappLink } from "../data/site";
+
+const emailHref = mailtoLink(
+  "Enquiry about your services",
+  "Hello,\n\nI would like to enquire about your services.\n",
+);
+const whatsappHref = whatsappLink(
+  "Hello, I would like to enquire about your services.",
+);
+---
+
+<section class="contact" id="contact" aria-labelledby="contact-heading">
+  <div class="container contact-layout">
+    <div class="contact-heading">
+      <span class="section-label">03 / CONTACT</span>
+      <h2 id="contact-heading">Talk to us about your requirements</h2>
+      <p>
+        Send us an email or message us on WhatsApp. Tell us which service you
+        are interested in.
+      </p>
+    </div>
+
+    <ul class="channel-list">
+      <li>
+        <a class="channel" href={emailHref}>
+          <span class="channel-label">Email</span>
+          <span class="channel-value">{site.email}</span>
+          <span class="channel-action" aria-hidden="true">Send email ↗</span>
+        </a>
+      </li>
+      <li>
+        <a
+          class="channel"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="channel-label">WhatsApp</span>
+          <span class="channel-value">{site.whatsappDisplay}</span>
+          <span class="channel-action" aria-hidden="true">
+            Open WhatsApp ↗
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="channel" href="/quote">
+          <span class="channel-label">Quote</span>
+          <span class="channel-value">Request a quote online</span>
+          <span class="channel-action" aria-hidden="true">Open form ↗</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: 100px;
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.5fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  .contact .section-label {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .contact-heading h2 {
+    max-width: 390px;
+    font-size: clamp(26px, 3vw, 34px);
+    letter-spacing: -0.045em;
+    color: var(--color-white);
+  }
+
+  .contact-heading p {
+    max-width: 340px;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .channel-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .channel {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: padding-left var(--transition);
+  }
+
+  .channel:hover {
+    padding-left: 12px;
+  }
+
+  .channel-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .channel-value {
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .channel-action {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .contact :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .contact {
+      padding-block: 65px;
+    }
+
+    .channel {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 22px 0;
+    }
+
+    .channel:hover {
+      padding-left: 0;
+    }
+
+    .channel-action {
+      margin-top: 6px;
+    }
+  }
+</style>

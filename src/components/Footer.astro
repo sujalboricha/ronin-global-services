@@ -1,0 +1,140 @@
+---
+import { site } from "../data/site";
+import { services } from "../data/services";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="brand" aria-label={`${site.name} home`}>
+        <span class="brand-name">RONIN</span>
+        <span class="brand-subtitle">GLOBAL SOLUTIONS</span>
+      </a>
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <h2 class="footer-title">Navigate</h2>
+      <ul>
+        <li><a href="/#company-overview">Overview</a></li>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/quote">Request a quote</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Services">
+      <h2 class="footer-title">Services</h2>
+      <ul>
+        {
+          services.map((service) => (
+            <li>
+              <a href={`/services/${service.slug}`}>{service.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="footer-title">Contact</h2>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>
+          <a
+            href={`https://wa.me/${site.whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer">WhatsApp</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} {site.name}. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: 64px;
+    background: var(--color-background);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 56px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-subtitle {
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    color: var(--color-accent-text);
+  }
+
+  .footer-title {
+    margin-bottom: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .footer-grid li + li {
+    margin-top: 10px;
+  }
+
+  .footer-grid li a {
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    transition: color var(--transition);
+  }
+
+  .footer-grid li a:hover {
+    color: var(--color-accent-text);
+  }
+
+  .footer-bottom {
+    padding-block: 24px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-bottom p {
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,239 @@
+
+---
+const navigation = [
+  { label: "Overview", href: "/#company-overview" },
+  { label: "Services", href: "/#services" },
+  { label: "Contact", href: "/#contact" },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+
+    <!-- Brand -->
+    <a href="/" class="brand" aria-label="Ronin Global Solutions home">
+      <span class="brand-name">RONIN</span>
+      <span class="brand-subtitle">GLOBAL SOLUTIONS</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {navigation.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <!-- Desktop CTA -->
+    <a href="/#contact" class="header-cta">
+      Get in touch
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <!-- Mobile Navigation -->
+    <details class="mobile-menu" id="mobile-menu">
+      <summary aria-label="Toggle navigation menu">
+        <span class="menu-icon"></span>
+        <span class="menu-icon"></span>
+      </summary>
+
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        {navigation.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+
+        <a href="/#contact" class="mobile-cta">
+          Get in touch ↗
+        </a>
+      </nav>
+    </details>
+
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--color-primary);
+  }
+
+  .brand-subtitle {
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    color: var(--color-accent-text);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .desktop-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-muted);
+    transition: color var(--transition);
+  }
+
+  .desktop-nav a:hover {
+    color: var(--color-primary);
+  }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 20px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background var(--transition);
+  }
+
+  .header-cta:hover {
+    background: var(--color-accent);
+  }
+
+  .header-cta span {
+    font-size: 16px;
+  }
+
+  /* Mobile Menu */
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      min-height: 72px;
+    }
+
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+      position: relative;
+    }
+
+    .mobile-menu summary {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      list-style: none;
+      border: 1px solid var(--color-border);
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .menu-icon {
+      width: 18px;
+      height: 2px;
+      background: var(--color-primary);
+      transition: transform var(--transition);
+    }
+
+    .mobile-menu[open] .menu-icon:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+
+    .mobile-menu[open] .menu-icon:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      position: absolute;
+      top: 57px;
+      right: 0;
+      width: min(320px, calc(100vw - (var(--container-padding) * 2)));
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      box-shadow: 0 12px 30px rgba(32, 37, 34, 0.08);
+    }
+
+    .mobile-nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .mobile-nav .mobile-cta {
+      padding: 14px 18px;
+      background: var(--color-primary);
+      color: var(--color-white);
+      text-align: center;
+    }
+  }
+</style>
+
+<script>
+  // Close the mobile menu after choosing a link, on Escape, or on outside tap.
+  const menu = document.getElementById("mobile-menu") as HTMLDetailsElement | null;
+
+  if (menu) {
+    const summary = menu.querySelector("summary");
+
+    menu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest(".mobile-nav a")) {
+        menu.open = false;
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        summary?.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) {
+        menu.open = false;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,322 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { services } from "../data/services";
+import { site, mailtoLink, whatsappLink } from "../data/site";
+
+const emailHref = mailtoLink("Enquiry about your services");
+const whatsappHref = whatsappLink("Hello, I would like to enquire about your services.");
+---
+
+<BaseLayout
+  title="Request a quote"
+  description="Request a quote from Ronin Global Solutions for chat support, email support, CRM management or appointment scheduling."
+>
+  <section class="quote">
+    <div class="container quote-layout">
+      <div class="quote-intro">
+        <span class="section-label">REQUEST A QUOTE</span>
+        <h1>Tell us what you need</h1>
+        <p>
+          Fill in the form and tell us which service you are interested in.
+          Prefer to talk directly? Use email or WhatsApp.
+        </p>
+        <ul class="quote-alt">
+          <li><a href={emailHref}>Email us</a></li>
+          <li>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer"
+              >Message on WhatsApp</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <form
+        id="quote-form"
+        class="quote-form"
+        method="post"
+        action="#"
+        data-endpoint={site.formEndpoint}
+        novalidate
+      >
+        <div class="field">
+          <label for="name">Full name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="company">Company (optional)</label>
+            <input id="company" name="company" type="text" autocomplete="organization" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="service">Service <span aria-hidden="true">*</span></label>
+          <select id="service" name="service" required>
+            <option value="">Select a service</option>
+            {services.map((s) => <option value={s.slug}>{s.name}</option>)}
+            <option value="not-sure">Not sure yet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Your requirements <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+
+        <!-- Honeypot: hidden from people, bots fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="quote-submit">
+          Send request
+        </button>
+
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .quote {
+    padding-block: 72px 100px;
+    background-image:
+      linear-gradient(rgba(32, 37, 34, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(32, 37, 34, 0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .quote-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.3fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  .quote-intro h1 {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .quote-intro p {
+    max-width: 360px;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .quote-alt {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .quote-alt a {
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .quote-alt a:hover {
+    border-color: var(--color-primary);
+  }
+
+  .quote-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-background);
+    font-size: 16px; /* 16px prevents iOS zoom on focus */
+    color: var(--color-primary);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+    border-color: var(--color-accent);
+  }
+
+  input[aria-invalid="true"],
+  select[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    border-color: #a3342a;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .quote-form .btn {
+    min-height: 48px;
+  }
+
+  .quote-form .btn[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .form-status {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-primary);
+  }
+
+  .form-status[data-state="error"] {
+    color: #a3342a;
+  }
+
+  @media (max-width: 900px) {
+    .quote-layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+
+  @media (max-width: 550px) {
+    .quote {
+      padding-block: 48px 64px;
+    }
+
+    .quote-form {
+      padding: 22px 18px;
+    }
+
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status") as HTMLElement | null;
+  const submit = document.getElementById("quote-submit") as HTMLButtonElement | null;
+
+  if (form && status && submit) {
+    // Preselect service from /quote?service=chat-support
+    const preset = new URLSearchParams(location.search).get("service");
+    const select = form.elements.namedItem("service") as HTMLSelectElement;
+    if (preset && [...select.options].some((o) => o.value === preset)) {
+      select.value = preset;
+    }
+
+    const setStatus = (text: string, state: "ok" | "error" | "") => {
+      status.textContent = text;
+      status.dataset.state = state;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setStatus("", "");
+
+      // Validate required fields, mark invalid ones, focus the first
+      const fields = [...form.querySelectorAll<HTMLInputElement>("[required]")];
+      let firstInvalid: HTMLInputElement | null = null;
+      fields.forEach((f) => {
+        const bad = !f.checkValidity();
+        f.setAttribute("aria-invalid", String(bad));
+        if (bad && !firstInvalid) firstInvalid = f;
+      });
+      if (firstInvalid) {
+        (firstInvalid as HTMLInputElement).focus();
+        setStatus("Please complete the required fields.", "error");
+        return;
+      }
+
+      const data = new FormData(form);
+
+      // Bots fill the hidden field: pretend success, send nothing
+      if (data.get("website")) {
+        setStatus("Thank you. Your request has been sent.", "ok");
+        form.reset();
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) {
+        setStatus(
+          "This form is not connected yet. Please contact us by email or WhatsApp.",
+          "error",
+        );
+        return;
+      }
+
+      submit.disabled = true;
+      setStatus("Sending…", "");
+
+      try {
+        // Apps Script web apps don't return CORS headers, so the response is
+        // opaque (no-cors). A resolved fetch means the request was sent.
+        await fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(data as unknown as Record<string, string>),
+        });
+        form.reset();
+        setStatus("Thank you. Your request has been sent.", "ok");
+      } catch {
+        setStatus(
+          "Your request could not be sent. Please try again, or contact us by email or WhatsApp.",
+          "error",
+        );
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+</script>

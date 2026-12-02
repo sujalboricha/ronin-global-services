@@ -9,7 +9,7 @@ export const site = {
   url: "https://roninglobalsolutions.com",
 
   // TODO: official company email (PLACEHOLDER)
-  email: "workexperts@roninglobalsolutions.com",
+  email: "business@roninglobalsolutions.com",
 
   // TODO: official WhatsApp number, digits only, with country code,
   // no "+" or spaces (PLACEHOLDER). Example format: 911234567890
